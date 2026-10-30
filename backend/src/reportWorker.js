@@ -7,6 +7,8 @@
  * reliable built-in clinical parser fallback for offline/simulated runs.
  */
 
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 require('dotenv').config();
 
 const CLINICAL_REPORT_PROMPT = `You are an expert documentation AI assistant. 

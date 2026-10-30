@@ -8,6 +8,8 @@
  * - Graceful fallback / simulation for test runs without Twilio credentials
  */
 
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 require('dotenv').config();
 
 let twilio = null;

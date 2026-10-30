@@ -5,6 +5,8 @@
  * with resilient in-memory caching and automatic offline fallback.
  */
 
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 require('dotenv').config();
 const { createClient } = require('@supabase/supabase-js');
 

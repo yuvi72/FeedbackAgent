@@ -2,13 +2,23 @@
   "name": "medical-voice-agent",
   "version": "1.0.0",
   "description": "Real-Time Medical Consultation Voice Agent & Doctor Dashboard (Vapi Architecture)",
+  "main": "backend/src/server.js",
   "scripts": {
-    "build": "npm --prefix backend install",
-    "start": "npm --prefix backend start",
+    "build": "cd backend && npm install",
+    "postinstall": "cd backend && npm install",
+    "start": "node backend/src/server.js",
     "test": "npm --prefix backend test",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "build:frontend": "npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.118.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "twilio": "^6.2.0",
+    "ws": "^8.22.0"
   },
   "keywords": [
     "vapi",

@@ -7,9 +7,10 @@
  * - REST API for patients, outbound calls, webhook callbacks, and clinical reports
  */
 
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 require('dotenv').config();
 const http = require('http');
-const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const { WebSocketServer, WebSocket } = require('ws');
