@@ -1,10 +1,22 @@
 const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const http = require('node:http');
+const { server, activeSessions } = require('../src/server');
+
+const TEST_PORT = 4098;
+const baseUrl = `http://localhost:${TEST_PORT}`;
 
 describe('Custom Prompt & Appointment Booking Agent Flow', () => {
-  let serverProcess;
-  const baseUrl = 'http://localhost:4000';
+  before((done) => {
+    server.listen(TEST_PORT, done);
+  });
+
+  after(async () => {
+    for (const s of activeSessions.values()) {
+      await s.endCall();
+    }
+    activeSessions.clear();
+    await new Promise(resolve => server.close(resolve));
+  });
 
   test('POST /api/calls/outbound with isCustomCall initiates a custom booking session', async () => {
     const res = await fetch(`${baseUrl}/api/calls/outbound?simulate=true`, {
